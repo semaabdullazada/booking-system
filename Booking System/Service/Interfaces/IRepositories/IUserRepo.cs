@@ -1,10 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain.Models;
 
 namespace Service.Interfaces.IRepositories
 {
-    internal interface IUserRepo
+    public interface IUserRepo
     {
+        void Create(User user);
+        User? GetById(string email);
     }
 }

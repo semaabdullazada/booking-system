@@ -1,10 +1,25 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain.Models;
+using Repository.Data;
+using Service.Interfaces.IRepositories;
 
 namespace Repository.Repositories
 {
-    internal class UserRepo
+    public class UserRepo : IUserRepo
     {
+        private readonly AppDbContext _context;
+        public UserRepo(AppDbContext context)
+        {
+            _context = context;
+        }
+        public void Create(User user)
+        {
+            _context.User.Add(user);
+            _context.SaveChanges();
+        }
+
+        public User? GetById(string email)
+        {
+            return _context.User.FirstOrDefault(u=>u.Email ==email);
+        }
     }
 }
