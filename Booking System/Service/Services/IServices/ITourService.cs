@@ -1,10 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Domain.Models;
 
 namespace Service.Services.IServices
 {
-    internal interface ITourService
+    public interface ITourService
     {
+        void Create(Tour tour);
+
+        List<Tour> GetAll();
+        Tour GetById(int id);
+        void Update(Tour tour);
+        void Delete(int id);
     }
 }
