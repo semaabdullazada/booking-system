@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Domain.Models
 {
-    public class Tour
+    public class Tour : BaseEntity
     {
         public string Name { get; set; } 
         public string Destination { get; set; }
