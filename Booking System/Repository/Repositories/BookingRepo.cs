@@ -1,10 +1,55 @@
-﻿using System;
+﻿using Domain.Models;
+using Microsoft.EntityFrameworkCore;
+using Repository.Data;
+using Service.Interfaces.IRepositories;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Repository.Repositories
 {
-    internal class BookingRepo
+    public class BookingRepo : IBookingRepo
     {
+        private readonly AppDbContext _context;
+        public BookingRepo(AppDbContext context)
+        {
+         _context = context;   
+        }
+        public void Create(Booking booking)
+        {
+            _context.Bookings.Add(booking);
+            _context.SaveChanges();
+        }
+
+        public void Delete(int id)
+        {
+            var booking = GetById(id);
+            if (booking != null)
+            {
+                _context.Bookings.Remove(booking);
+                _context.SaveChanges();
+            }
+        }
+
+        public List<Booking> GetAll()
+        {
+            return _context.Bookings.Include(b=>b.Tour).ToList();
+        }
+
+        public List<Booking> GetBookingsByTourId(int tourId)
+        {
+            return _context.Bookings.Where(b=>b.TourId == tourId).ToList();
+        }
+
+        public Booking? GetById(int id)
+        {
+            return _context.Bookings.Include(b => b.Tour).FirstOrDefault(b => b.Id == id);
+        }
+
+        public void Update(Booking booking)
+        {
+            _context.Update(booking);
+            _context.SaveChanges();
+        }
     }
 }

@@ -13,7 +13,5 @@ namespace Repository.Data
             optionsBuilder.UseSqlServer(
                 @"Server=.\SQLEXPRESS;Database=BookingSystemDb;Trusted_Connection=True;TrustServerCertificate=True;");
         }
-
-
     }
 }
