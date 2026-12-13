@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="Booking System/Booking System.csproj" />
+  <Project Path="Domain/Domain.csproj" Id="307dc427-b8ce-4dbb-bee6-772927d40ab7" />
+  <Project Path="Repository/Repository.csproj" Id="f6889d24-f443-4d35-9688-1b9f27aa0b0b" />
+  <Project Path="Service/Service.csproj" Id="c5b7cfba-8096-4903-bf08-61c93c43a6fb" />
 </Solution>
