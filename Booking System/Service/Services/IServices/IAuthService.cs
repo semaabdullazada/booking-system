@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.Services.IServices
 {
-    internal interface IAuthService
+    public interface IAuthService
     {
     }
 }

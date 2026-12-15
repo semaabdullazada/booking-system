@@ -1,1 +1,3 @@
-﻿Console.WriteLine("Hello, World!");
+﻿using Domain.Models;
+
+Console.WriteLine("Hello, World!");
