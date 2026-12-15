@@ -10,5 +10,9 @@ namespace Service.Services.IServices
         Tour GetById(int id);
         void Update(Tour tour);
         void Delete(int id);
+        List<Tour> Search(string keyword);
+        int GetAvailableSeats(int TourId);
+        List<Tour> FilterByDestination(string destination);
+        List<Tour> GetMostBookedTours(string mostBooked);
     }
 }

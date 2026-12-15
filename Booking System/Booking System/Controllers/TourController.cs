@@ -4,7 +4,11 @@ using System.Text;
 
 namespace Booking_System.Controllers
 {
-    internal class TourController
+    public class TourController
     {
+        public void Create()
+        {
+
+        }
     }
 }

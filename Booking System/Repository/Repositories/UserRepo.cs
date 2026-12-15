@@ -17,9 +17,9 @@ namespace Repository.Repositories
             _context.SaveChanges();
         }
 
-        public User? GetById(string email)
+        public User? GetByEmail(string email)
         {
-            return _context.User.FirstOrDefault(u=>u.Email ==email);
+            return _context.User.FirstOrDefault(u => u.Email == email);
         }
     }
 }

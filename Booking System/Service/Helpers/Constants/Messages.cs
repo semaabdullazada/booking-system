@@ -28,5 +28,28 @@ namespace Service.Helpers.Constants
         public const string BookingRetrievalByDateSuccess = "Booking retrieved by date successfully.";
         public const string BookingRetrievalByStatusFailed = "Booking retrieval by status failed.";
 
+        public const string TourNotFound = "Tour not found";
+        public const string SearchKeywordRequired = "Search keyword cannot be empty.";
+        public const string DestinationRequired = "Destination keyword cannot be empty.";
+        public const string UserNameIsNull = "Full name cannot be empty.";
+        public const string IncorrectVersion = "Enter your data correct version.";
+        public const string InValidFormat = "Invalid format";
+        public const string EmailRequired = "Email cannot be empty.";
+
+        public const string PasswordRequired = "Password cannot be empty.";
+        public const string InvalidPassword = "Password must contain at least 8 characters, an uppercase letter, a lowercase letter, a number and a special character.";
+        public const string ConfirmPasswordRequired = "Confirm password cannot be empty.";
+        public const string PasswordMismatch = "Passwords do not match.";
+        public const string EmailAlreadyExists = "Email is already exists";
+        public const string InvalidLogin = "Invalid email or password.";
+        public const string UserNotFound = "User not found";
+        public const string InCorrectPass = "Incorrect password";
+
+        public const string RegisterSuccess = "Registration successful.";
+        public const string LoginSuccess = "Login successful.";
+        public const string InputValidation = "Input cannot be empty";
+        public const string InputValidationInt = "Invalid input. Please enter an integer.";
+        public const string InputValidationDecimal = "Invalid input. Please enter an decimal.";
+
     }
 }

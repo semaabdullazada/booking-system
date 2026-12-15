@@ -1,5 +1,6 @@
 ﻿using Domain.Enums;
 using Domain.Models;
+using Service.Helpers.Constants;
 using Service.Helpers.Exceptions;
 using Service.Interfaces.IRepositories;
 using Service.Services.IServices;
@@ -91,6 +92,43 @@ namespace Service.Services
             existingTour.Price = tour.Price;
             existingTour.StartDate = tour.StartDate;
             _tourRepo.Update(existingTour);           
+        }
+
+        public List<Tour> Search(string keyword)
+        {
+            if (string.IsNullOrWhiteSpace(keyword))
+            {
+                throw new ArgumentException(Messages.SearchKeywordRequired);
+            }
+            return _tourRepo.Search(keyword);
+        }
+
+        public List<Tour> FilterByDestination(string destination)
+        {
+            if (string.IsNullOrWhiteSpace(destination))
+            {
+                throw new ArgumentException(Messages.DestinationRequired);
+            }
+            return _tourRepo.FilterByDestination(destination);
+        }
+
+        public int GetAvailableSeats(int TourId)
+        {
+            var tour = _tourRepo.GetById(TourId);
+            if (tour == null)
+            {
+                throw new NotFoundException(Messages.TourNotFound);
+            }
+            int bookedSeats = _bookingRepo.GetAll().Where(b=>b.TourId == TourId && b.Status == BookingStatus.Activate).Sum(b=>b.SeatCount);
+            return tour.Capacity - bookedSeats;
+        }
+
+        public List<Tour> GetMostBookedTours(string mostBooked)
+        {
+            var tour = _tourRepo.GetAll();
+            var reserve = _bookingRepo.GetAll().Where(r => r.Status == BookingStatus.Activate);
+            return tour.OrderByDescending(t => reserve.Where(r=>r.TourId==t.Id).Sum(r=>r.SeatCount)).ToList();
+
         }
     }
 }
