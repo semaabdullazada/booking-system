@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Service.Helpers.Exceptions
 {
-    internal class CustomExceptions
+    public class CustomExceptions
     {
     }
 }

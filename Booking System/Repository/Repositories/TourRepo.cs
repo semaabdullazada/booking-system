@@ -1,5 +1,6 @@
 ﻿using Domain.Models;
 using Repository.Data;
+using Service.Helpers.Constants;
 using Service.Interfaces.IRepositories;
 namespace Repository.Repositories
 {
@@ -27,6 +28,11 @@ namespace Repository.Repositories
             }
         }
 
+        public List<Tour> FilterByDestination(string destination)
+        {
+           return _context.Tour.Where(d=>d.Destination == destination).ToList();
+        }
+
         public List<Tour> GetAll()
         {
             return _context.Tour.ToList();
@@ -35,6 +41,11 @@ namespace Repository.Repositories
         public Tour? GetById(int id)
         {
             return _context.Tour.Find(id);
+        }
+
+        public List<Tour> Search(string keyword)
+        {
+            return _context.Tour.Where(t => t.Name.Contains(keyword) || t.Destination.Contains(keyword)).ToList();
         }
 
         public void Update(Tour tour)

@@ -8,5 +8,8 @@ namespace Service.Interfaces.IRepositories
         Tour? GetById(int id);
         void Update(Tour tour);
         void Delete(int id);
+        List<Tour> Search(string keyword);
+        List<Tour> FilterByDestination(string destination);
+
     }
 }
