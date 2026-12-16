@@ -4,7 +4,7 @@ using System.Text;
 
 namespace Booking_System.Controllers
 {
-    internal class BookingController
+    public class BookingController
     {
     }
 }
