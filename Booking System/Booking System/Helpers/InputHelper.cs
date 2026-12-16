@@ -52,5 +52,21 @@ namespace Booking_System.Helpers
                 return result;
             }
         }
+        
+        
+        public static DateTime ReadDate(string message)
+        {
+            while (true)
+            {
+                Console.WriteLine(message);
+                string? input = Console.ReadLine();
+                if (!DateTime.TryParse(input, out DateTime result))
+                {
+                    Console.WriteLine(Messages.InputValidation);
+                    continue;
+                }
+                return result;
+            }
+        }
     }
 }

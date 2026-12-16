@@ -50,6 +50,7 @@ namespace Service.Helpers.Constants
         public const string InputValidation = "Input cannot be empty";
         public const string InputValidationInt = "Invalid input. Please enter an integer.";
         public const string InputValidationDecimal = "Invalid input. Please enter an decimal.";
+        public const string InputValidationDate = "Invalid input. Please enter a valid date in the format MM/dd/yyyy.";
 
     }
 }
