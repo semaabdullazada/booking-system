@@ -9,6 +9,9 @@ namespace Domain.Models
     {
         public int TourId { get; set; }
         public string CustomerName { get; set; }
+        public int UserId {  get; set; }
+        public User User { get; set; }
+
         public int SeatCount { get; set; }
         public BookingStatus Status { get; set; } = BookingStatus.Activate;
         public DateTime CreatedAt { get; set; } = DateTime.Now;

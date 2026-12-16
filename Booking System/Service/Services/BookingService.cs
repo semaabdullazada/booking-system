@@ -1,18 +1,22 @@
-﻿using Domain.Models;
+﻿using Domain.Enums;
+using Domain.Models;
+using Service.Helpers.Constants;
+using Service.Helpers.Exceptions;
 using Service.Interfaces.IRepositories;
 using Service.Services.IServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Service.Services
 {
     public class BookingService : IBookingService
     {
         private readonly IBookingRepo _bookingRepo;
-        public BookingService(IBookingRepo bookingRepo)
+        private readonly ITourRepo _tourRepo;
+        private readonly IUserRepo _userRepo;
+        public BookingService(IBookingRepo bookingRepo, ITourRepo tourRepo,IUserRepo userRepo)
         {
             _bookingRepo = bookingRepo;
+            _tourRepo = tourRepo;
+            _userRepo = userRepo;
         }
         public void CancelBooking(int bookingId)
         { 
@@ -20,23 +24,62 @@ namespace Service.Services
 
         public void Create(Booking booking)
         {
-          if(booking == null)
+                if (booking == null)
+                {
+                    throw new ArgumentNullException(nameof(booking));
+                }
+
+                if (booking.TourId <= 0)
+                {
+                    throw new ArgumentException("Invalid tour ID");
+                }
+                if (booking.UserId <= 0)
+                {
+                    throw new ArgumentException(Messages.InvalidInput);
+                }
+                if (booking.SeatCount <= 0)
+                {
+                    throw new ArgumentException(Messages.InvalidInput);
+                }
+
+                var tour = _tourRepo.GetById(booking.TourId);
+                if (tour == null)
+                {
+                    throw new NotFoundException(Messages.CantFind);
+                }
+                if (tour.StartDate.Date < DateTime.Today)
+                {
+                    throw new Exception(Messages.PassivVoice);
+                }
+                var user = _userRepo.GetById(booking.UserId);
+
+                if(user == null)
+                {
+                throw new Exception(Messages.UserNotFound);
+                }
+
+            var tourActive = _bookingRepo.GetAll();
+            if(tourActive == null)
             {
-                throw new ArgumentException("Invalid booking ID");
+                throw new NotFoundException(Messages.CantFind);
             }
-            
-          if(booking.TourId <= 0)
+            var bookings = _bookingRepo.GetBookingsByTourId(booking.TourId);
+            int activeBooking = bookings.Where(b => b.Status == BookingStatus.Activate).
+                                Sum(b => b.SeatCount);
+
+            int emptySeats = tour.Capacity - activeBooking;
+            if (booking.SeatCount > emptySeats)
             {
-                throw new ArgumentException("Invalid tour ID");
+                throw new Exception(Messages.NotEnoughSeats);
             }
-          if(booking.Id == booking.TourId)
-            {
-                throw new ArgumentException("Booking ID cannot be the same as Tour ID");
-            }
-          //if(booking.UserId <= 0)
-          //  {
-          //      throw new ArgumentException("Invalid user ID");
-          //  }
+
+            booking.Status = BookingStatus.Activate;
+            booking.CreatedAt = DateTime.Now;
+
+            _bookingRepo.Create(booking);
+
+
+
         }
 
         public void Delete(int id)

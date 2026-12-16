@@ -173,12 +173,12 @@ namespace Booking_System.Controllers
                 int id = InputHelper.ReadInt(Messages.EnterId);
                 var tour = _tourService.GetById(id);
 
-                Console.WriteLine($"ID: {tour.Id}");
-                Console.WriteLine($"Name: {tour.Name}");
-                Console.WriteLine($"Destination: {tour.Destination}");
-                Console.WriteLine($"Start date: {tour.StartDate:dd.MM.yyyy}");
-                Console.WriteLine($"Price: {tour.Price}");
-                Console.WriteLine($"Capacity: {tour.Capacity}");
+                Console.WriteLine($"ID: {tour.Id}+" +
+                    $"Name: {tour.Name} +" +
+                    $"Destination: {tour.Destination}" +
+                    $"Start date: {tour.StartDate:dd.MM.yyyy}" +
+                    $"Price: {tour.Price}" +
+                    $"Capacity: {tour.Capacity}");
 
             }
             catch (Exception ex)
@@ -197,6 +197,7 @@ namespace Booking_System.Controllers
                 if( !tours.Any())
                 {
                     Console.WriteLine(Messages.CantFind);
+                    return;
                 }
                 foreach(var tour in tours)
                 {
