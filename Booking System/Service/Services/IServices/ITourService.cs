@@ -13,6 +13,6 @@ namespace Service.Services.IServices
         List<Tour> Search(string keyword);
         int GetAvailableSeats(int TourId);
         List<Tour> FilterByDestination(string destination);
-        List<Tour> GetMostBookedTours(string mostBooked);
+        List<Tour> GetMostBookedTours();
     }
 }

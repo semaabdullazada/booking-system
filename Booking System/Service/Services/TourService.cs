@@ -130,5 +130,15 @@ namespace Service.Services
             return tour.OrderByDescending(t => reserve.Where(r=>r.TourId==t.Id).Sum(r=>r.SeatCount)).ToList();
 
         }
+
+        public Tour GetById()
+        {
+            throw new NotImplementedException();
+        }
+
+        public List<Tour> GetMostBookedTours()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

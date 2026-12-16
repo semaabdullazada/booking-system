@@ -52,5 +52,16 @@ namespace Service.Helpers.Constants
         public const string InputValidationDecimal = "Invalid input. Please enter an decimal.";
         public const string InputValidationDate = "Invalid input. Please enter a valid date in the format MM/dd/yyyy.";
 
+        public const string EnterId = "Enter tour id: "; 
+        public const string EnterName = "Enter tour name: ";
+        public const string EnterDestination = "Enter destination: ";
+        public const string EnterDate = "Enter start date: ";
+        public const string EnterPrice = "Enter price: ";
+        public const string EnterCapacity = "Enter capacity: ";
+        public const string Successfully = "Tour created successfully.";
+        public const string Updated = "Tour updated successfully.";
+        public const string Delete = "Tour deleted successfully.";
+        public const string CantFind = "There is no tour.";
+
     }
 }
