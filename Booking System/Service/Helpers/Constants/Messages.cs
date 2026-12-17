@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -27,6 +28,8 @@ namespace Service.Helpers.Constants
         public const string BookingRetrievalByDateFailed = "Booking retrieval by date failed.";
         public const string BookingRetrievalByDateSuccess = "Booking retrieved by date successfully.";
         public const string BookingRetrievalByStatusFailed = "Booking retrieval by status failed.";
+        public const string BookingMinusError = "Booking seat count cannot be negative.";
+        public const string BookingAlreadyCancelled = "Booking is already cancelled.";
 
         public const string TourNotFound = "Tour not found";
         public const string SearchKeywordRequired = "Search keyword cannot be empty.";
@@ -65,7 +68,10 @@ namespace Service.Helpers.Constants
         public const string CantFind = "There is no tour.";
         public const string PassivVoice = "It's past time";
 
+        public const string EnterMail = "Enter your mail: ";
+        public const string EnterPassword = "Enter your password: ";
         public const string NotEnoughSeats = "Not enough seats in tour";
-
+        public const string EnterIdToCancel = "Enter booking ID to cancel: ";
+        public const string BookingCancelled = "Booking cancelled successfully.";
     }
 }

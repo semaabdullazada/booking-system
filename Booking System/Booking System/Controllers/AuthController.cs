@@ -43,23 +43,25 @@ namespace Booking_System.Controllers
             }
         }
 
-        public void Login()
+        public User? Login()
         {
             try
             {
-                Console.WriteLine("Enter your mail: ");
+                Console.WriteLine(Messages.EnterMail);
                 string email= Console.ReadLine() ?? string.Empty; ;
 
-                Console.WriteLine("Enter your pasword: ");
+                Console.WriteLine(Messages.EnterMail);
                 string pasword = Console.ReadLine() ?? string.Empty; ;
                  
                 _authService.Login(email, pasword);
                 Console.WriteLine(Messages.LoginSuccess);
+                return _authService.Login(email, pasword);
 
             }
             catch(Exception ex) 
             {
                 Console.WriteLine(ex.Message);
+                return null;
             }
         }
     }

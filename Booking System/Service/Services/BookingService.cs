@@ -19,7 +19,23 @@ namespace Service.Services
             _userRepo = userRepo;
         }
         public void CancelBooking(int bookingId)
-        { 
+        {
+            if(bookingId <= 0)
+            {
+                throw new NotFoundException(Messages.BookingNotFound);
+            }
+            var booking = _bookingRepo.GetById(bookingId);
+            if(booking == null)
+            {
+                throw new NotFoundException(Messages.BookingNotFound);
+            }
+            if(booking.Status == BookingStatus.Cancelled)
+            {
+                throw new Exception(Messages.BookingAlreadyCancelled);
+            }
+            booking.Status = BookingStatus.Cancelled;
+            _bookingRepo.Update(booking);
+
         }
 
         public void Create(Booking booking)
@@ -87,29 +103,52 @@ namespace Service.Services
             throw new NotImplementedException();
         }
 
-        public void GetAll()
+        public List<Booking> GetAll()
         {
-            throw new NotImplementedException();
+            return _bookingRepo.GetAll();
         }
 
         public List<Booking> GetBookingsByDate(DateTime date)
         {
-            throw new NotImplementedException();
+            var bookings = _bookingRepo.GetAll(); 
+            var res = bookings.Where(b=>b.CreatedAt.Date == date.Date).ToList();
+
+            return res;
         }
 
-        public void GetBookingsByTourId(int tourId)
+        public List<Booking> GetBookingsByTourId(int tourId)
         {
-            throw new NotImplementedException();
+            if (tourId <= 0)
+            {
+                Console.WriteLine(Messages.InvalidInput); 
+            }
+            var bookings = _tourRepo.GetById(tourId);
+            if(bookings is null)
+            {
+                Console.WriteLine(Messages.CantFind);
+            }
+            return _bookingRepo.GetBookingsByTourId(tourId);
         }
 
         public List<Booking> GetBookingsByUserId(int userId)
         {
-            throw new NotImplementedException();
+            if(userId <= 0)
+            {
+                throw new ArgumentException(Messages.InvalidInput);
+            }
+            var bookings = _userRepo.GetById(userId);
+            if(bookings is null)
+            {
+                throw new NotFoundException(Messages.UserNotFound);
+            }
+            return _bookingRepo.GetBookingsByUserId();
         }
 
         public void Update(Booking booking)
         {
             throw new NotImplementedException();
-        }
+        } 
+
+        
     }
 }
