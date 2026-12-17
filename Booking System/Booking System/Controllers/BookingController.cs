@@ -58,12 +58,12 @@ namespace Booking_System.Controllers
             }
         }
 
-        public void CancelBooking()
+        public void CancelBooking(int userId)
         {
             try
             {
                 int bookingId = InputHelper.ReadInt(Messages.EnterIdToCancel);
-                _service.CancelBooking(bookingId);
+                _service.CancelBooking(bookingId, userId);
                 Console.WriteLine(Messages.BookingCancelled);
             }
             catch (Exception ex)
@@ -154,6 +154,27 @@ namespace Booking_System.Controllers
                 int bookingId = InputHelper.ReadInt(Messages.EnterIdToCancel);
                 _service.Delete(bookingId);
                 Console.WriteLine(Messages.BookingDeleted);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+        public void Update(int userId)
+        {
+            try
+            {
+                int bookingId = InputHelper.ReadInt(Messages.EnterIdToUpdate);
+                int seatCount = InputHelper.ReadInt(Messages.EnterCapacity);
+
+                Booking booking = new Booking()
+                {
+                    Id = bookingId,
+                    SeatCount = seatCount
+                };
+                userId = InputHelper.ReadInt(Messages.EnterId);
+                _service.Update(booking, userId);
+                Console.WriteLine(Messages.BookingUpdated);
             }
             catch (Exception ex)
             {

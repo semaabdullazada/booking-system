@@ -4,7 +4,7 @@ using Service.Helpers.Constants;
 using Service.Helpers.Exceptions;
 using Service.Interfaces.IRepositories;
 using Service.Services.IServices;
-
+//delete qalib
 namespace Service.Services
 {
     public class BookingService : IBookingService
@@ -36,6 +36,30 @@ namespace Service.Services
             booking.Status = BookingStatus.Cancelled;
             _bookingRepo.Update(booking);
 
+        }
+
+        public void CancelBooking(int bookingId, int userId)
+        {
+            if(bookingId <= 0)
+            {
+                throw new NotFoundException(Messages.BookingNotFound);
+            }
+
+            var booking = _bookingRepo.GetById(bookingId);
+            if(booking == null)
+            {
+                throw new NotFoundException(Messages.BookingNotFound);
+            }
+            if(booking.UserId != userId)
+            {
+                throw new UnauthorizedAccessException(Messages.Unauthorized);
+            }
+            if(booking.Status == BookingStatus.Cancelled)
+            {
+                throw new Exception(Messages.BookingAlreadyCancelled);
+            }
+            booking.Status = BookingStatus.Cancelled;
+            _bookingRepo.Update(booking);
         }
 
         public void Create(Booking booking)
@@ -136,19 +160,61 @@ namespace Service.Services
             {
                 throw new ArgumentException(Messages.InvalidInput);
             }
-            var bookings = _userRepo.GetById(userId);
-            if(bookings is null)
+            var user = _userRepo.GetById(userId);
+            if(user is null)
             {
                 throw new NotFoundException(Messages.UserNotFound);
             }
-            return _bookingRepo.GetBookingsByUserId();
+            return _bookingRepo.GetAll().Where(b=>b.UserId == userId).ToList();
         }
 
         public void Update(Booking booking)
         {
-            throw new NotImplementedException();
-        } 
+            if (booking == null)
+            {
+                throw new NotFoundException(Messages.CantFind);
+            }
+            if (booking.Id <= 0)
+            {
+                throw new ArgumentException(Messages.InvalidInput);
+            }
+            if(booking.SeatCount<0)
+            {
+                throw new Exception(Messages.BookingMinusError);
+            }
+            var existingBooking = _bookingRepo.GetById(booking.Id);
+            if (existingBooking == null)
+            {
+                throw new NotFoundException(Messages.CantFind);
+            }
+            if(existingBooking.Status == BookingStatus.Cancelled)
+            {
+                throw new Exception(Messages.BookingAlreadyCancelled);
+            }
+            var tour = _tourRepo.GetById(existingBooking.TourId);
+            if(tour == null)
+            {
+                throw new NotFoundException(Messages.CantFind);
+            };
+            if(tour.StartDate.Date < DateTime.Today)
+            {
+                throw new Exception(Messages.PassivVoice);
+            }
+         
+            int availableSeats = tour.Capacity - _bookingRepo.GetBookingsByTourId(existingBooking.TourId)
+                .Where(b => b.Status == BookingStatus.Activate && b.Id != existingBooking.Id)
+                .Sum(b => b.SeatCount);
+            if (booking.SeatCount > availableSeats)
+            {
+                throw new Exception(Messages.NotEnoughSeats);
+            }
+            existingBooking.SeatCount = booking.SeatCount;
+            _bookingRepo.Update(existingBooking);
+        }
 
-        
+        public void Update(Booking booking, int userId)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

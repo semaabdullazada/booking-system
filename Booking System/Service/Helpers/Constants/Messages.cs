@@ -56,6 +56,8 @@ namespace Service.Helpers.Constants
         public const string InputValidationDate = "Invalid input. Please enter a valid date in the format MM/dd/yyyy.";
         public const string InvalidInput = "Invalid input. Please enter a correct format";
 
+        //public const string EnterIdToCancel = "Enter booking ID to cancel: ";
+        //public const string EnterIdToUpdate = "Enter booking ID to update: ";
         public const string EnterId = "Enter tour id: "; 
         public const string EnterName = "Enter tour name: ";
         public const string EnterDestination = "Enter destination: ";
@@ -73,5 +75,7 @@ namespace Service.Helpers.Constants
         public const string NotEnoughSeats = "Not enough seats in tour";
         public const string EnterIdToCancel = "Enter booking ID to cancel: ";
         public const string BookingCancelled = "Booking cancelled successfully.";
+        public const string EnterIdToUpdate = "Enter booking ID to update: ";
+        public const string Unauthorized = "You are not authorized to cancel this booking.";
     }
 }
