@@ -17,20 +17,6 @@ namespace Service.Services
             _userRepo = userRepo;
         }
 
-        public void Login(string email, string password)
-        {
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
-            {
-                throw new Exception(Messages.InvalidLogin);
-            }
-            email = email.Trim().ToLowerInvariant();
-            var user = _userRepo.GetByEmail(email);
-            if (user== null || user.Password != password)
-            {
-                throw new Exception(Messages.InValidFormat);
-            }
-        }
-
         public void Register(User user, string confirmPassword)
         {
             if (string.IsNullOrWhiteSpace(user.FullName))
@@ -85,6 +71,25 @@ namespace Service.Services
                 throw new Exception(Messages.PasswordMismatch);
             }
             _userRepo.Create(user);
+        }
+
+        public User Login(string email, string password)
+        {
+            if (string.IsNullOrWhiteSpace(email) ||
+                string.IsNullOrWhiteSpace(password))
+            {
+                throw new Exception(Messages.InvalidLogin);
+            }
+
+            email = email.Trim().ToLowerInvariant();
+            var user = _userRepo.GetByEmail(email);
+
+            if (user == null || user.Password != password)
+            {
+                throw new Exception(Messages.InvalidLogin);
+            }
+
+            return user;
         }
     }
 }

@@ -7,27 +7,34 @@ namespace Booking_System.Helpers
 {
     public static class InputHelper
     {
-        public static string ReadString(string message)
+        public static string ReadString(string message, string? oldValue = null)
         {
             while (true)
             {
                 Console.WriteLine(message);
                 string? input = Console.ReadLine();
-            if (string.IsNullOrWhiteSpace(input))
-            {
+
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    if (oldValue != null)
+                        return oldValue;
+
                     Console.WriteLine(Messages.InputValidation);
                     continue;
-            }
+                }
+
                 return input.Trim();
             }
         }
-
-        public static int ReadInt(string message)
+        public static int ReadInt(string message, int? oldValue = null)
         {
             while (true)
             {
                 Console.WriteLine(message);
                 string? input = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(input) && oldValue.HasValue)
+                    return oldValue.Value;
+
                 if (!int.TryParse(input,out int result))
                 {
                     Console.WriteLine(Messages.InputValidationInt);
@@ -38,13 +45,16 @@ namespace Booking_System.Helpers
         }
 
 
-        public static decimal ReadDecimal(string message)
+        public static decimal ReadDecimal(string message, decimal? oldValue = null)
         {
             while (true)
             {
                 Console.WriteLine(message);
                 string? input = Console.ReadLine();
-                if(!decimal .TryParse(input,out decimal result))
+                if (string.IsNullOrWhiteSpace(input) && oldValue.HasValue)
+                    return oldValue.Value;
+
+                if (!decimal.TryParse(input, out decimal result))
                 {
                     Console.WriteLine(Messages.InputValidationDecimal);
                     continue;
@@ -54,18 +64,82 @@ namespace Booking_System.Helpers
         }
         
         
-        public static DateTime ReadDate(string message)
+        public static DateTime ReadDate(string message,DateTime? oldValue=null)
         {
             while (true)
             {
                 Console.WriteLine(message);
                 string? input = Console.ReadLine();
+
+                if (string.IsNullOrWhiteSpace(input) && oldValue.HasValue)
+                    return oldValue.Value;
+
                 if (!DateTime.TryParse(input, out DateTime result))
                 {
                     Console.WriteLine(Messages.InputValidation);
                     continue;
                 }
                 return result;
+            }
+        }
+
+        public static int ReadOptionalInt(string message, int oldValue)
+        {
+            while (true)
+            {
+                Console.WriteLine($"{message} ({oldValue}): ");
+                string? input = Console.ReadLine();
+
+                if (string.IsNullOrEmpty(input))
+                {
+                    return oldValue;
+                }
+
+                if(int.TryParse(input,out int result))
+                {
+                    return result;
+                }
+                Console.WriteLine(Messages.InputValidationInt);
+            }
+        }
+
+        public static int ReadOptionalDecimal(string message, int oldValue)
+        {
+            while (true)
+            {
+                Console.WriteLine($"{message} ({oldValue}): ");
+                string? input = Console.ReadLine();
+
+                if (string.IsNullOrEmpty(input))
+                {
+                    return oldValue;
+                }
+
+                if (int.TryParse(input, out int result))
+                {
+                    return result;
+                }
+                Console.WriteLine(Messages.InputValidationDecimal);
+            }
+        }
+
+        public static int ReadOptionalDate(string message, int oldValue)
+        {
+            while (true)
+            {
+                Console.WriteLine($"{message} ({oldValue}): ");
+                string? input = Console.ReadLine();
+
+                if (string.IsNullOrEmpty(input))
+                {
+                    return oldValue;
+                }
+
+                if (int.TryParse(input, out int result))
+                {
+                    return result;
+                }
+                Console.WriteLine(Messages.InputValidationDate);
             }
         }
     }

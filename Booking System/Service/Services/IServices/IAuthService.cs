@@ -8,7 +8,7 @@ namespace Service.Services.IServices
     public interface IAuthService
     {
         void Register(User user, string confirmPassword);
-        void Login(string email, string password);
+        User Login(string email, string password);
 
     }
 }

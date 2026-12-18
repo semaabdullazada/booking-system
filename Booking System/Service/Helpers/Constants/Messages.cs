@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Domain.Models;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -27,6 +28,8 @@ namespace Service.Helpers.Constants
         public const string BookingRetrievalByDateFailed = "Booking retrieval by date failed.";
         public const string BookingRetrievalByDateSuccess = "Booking retrieved by date successfully.";
         public const string BookingRetrievalByStatusFailed = "Booking retrieval by status failed.";
+        public const string BookingMinusError = "Booking seat count cannot be negative.";
+        public const string BookingAlreadyCancelled = "Booking is already cancelled.";
 
         public const string TourNotFound = "Tour not found";
         public const string SearchKeywordRequired = "Search keyword cannot be empty.";
@@ -51,6 +54,30 @@ namespace Service.Helpers.Constants
         public const string InputValidationInt = "Invalid input. Please enter an integer.";
         public const string InputValidationDecimal = "Invalid input. Please enter an decimal.";
         public const string InputValidationDate = "Invalid input. Please enter a valid date in the format MM/dd/yyyy.";
+        public const string InvalidInput = "Invalid input. Please enter a correct format";
 
+        //public const string EnterIdToCancel = "Enter booking ID to cancel: ";
+        //public const string EnterIdToUpdate = "Enter booking ID to update: ";
+        public const string EnterId = "Enter tour id: "; 
+        public const string EnterName = "Enter tour name: ";
+        public const string EnterDestination = "Enter destination: ";
+        public const string EnterDate = "Enter start date: ";
+        public const string EnterPrice = "Enter price: ";
+        public const string EnterCapacity = "Enter capacity: ";
+        public const string Successfully = "Tour created successfully.";
+        public const string Updated = "Tour updated successfully.";
+        public const string Delete = "Tour deleted successfully.";
+        public const string CantFind = "There is no tour.";
+        public const string PassivVoice = "It's past time";
+
+        public const string EnterMail = "Enter your mail: ";
+        public const string EnterPassword = "Enter your password: ";
+        public const string NotEnoughSeats = "Not enough seats in tour";
+        public const string EnterIdToCancel = "Enter booking ID to cancel: ";
+        public const string BookingCancelled = "Booking cancelled successfully.";
+        public const string EnterIdToUpdate = "Enter booking ID to update: ";
+        public const string Unauthorized = "You are not authorized to cancel this booking.";
+        public const string PriceExc = "Minimum price cannot exceed maximum price";
+        public const string dateExc = "Start Date cannot exceed end date";
     }
 }
