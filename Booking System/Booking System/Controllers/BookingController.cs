@@ -171,8 +171,7 @@ namespace Booking_System.Controllers
                 {
                     Id = bookingId,
                     SeatCount = seatCount
-                };
-                userId = InputHelper.ReadInt(Messages.EnterId);
+                }; 
                 _service.Update(booking, userId);
                 Console.WriteLine(Messages.BookingUpdated);
             }

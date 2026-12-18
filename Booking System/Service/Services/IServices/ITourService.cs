@@ -14,5 +14,15 @@ namespace Service.Services.IServices
         int GetAvailableSeats(int TourId);
         List<Tour> FilterByDestination(string destination);
         List<Tour> GetMostBookedTours();
+
+        List<Tour> FilterTours(
+            string? destination,
+            decimal? minPrice,
+            decimal? maxPrice,
+            DateTime? startDate,
+            DateTime? endDate,
+            bool asc
+
+            );
     }
 }

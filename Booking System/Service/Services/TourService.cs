@@ -140,5 +140,48 @@ namespace Service.Services
         {
             throw new NotImplementedException();
         }
+
+        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool asc)
+        {
+            if(minPrice.HasValue && maxPrice.HasValue && startDate.Value > endDate.Value)
+            {
+                throw new ValidationException(Messages.PriceExc);
+            }
+            if (startDate.HasValue && endDate.HasValue && startDate.Value > endDate.Value)
+            {
+                throw new ValidationException(Messages.dateExc);
+            }
+
+            IEnumerable<Tour> tours = _tourRepo.GetAll();
+            if(!string.IsNullOrWhiteSpace(destination))
+            {
+                tours = tours.Where(t => t.Destination.Equals(destination, StringComparison.OrdinalIgnoreCase));
+            }
+            if(minPrice.HasValue)
+            {
+                tours = tours.Where(t => t.Price >= minPrice.Value);
+            }
+            if (maxPrice.HasValue)
+            {
+                tours = tours.Where(t=>t.Price<=maxPrice.Value);
+            }
+            if (startDate.HasValue)
+            {
+                tours = tours.Where(t=>t.StartDate>=startDate.Value);
+            }
+            if (endDate.HasValue)
+            {
+                tours = tours.Where(t => t.StartDate <= endDate.Value);
+            }
+            if (asc)
+            {
+                tours=tours.OrderBy(t => t.Price);
+            }
+            else
+            {
+                tours = tours.OrderByDescending(t => t.Price);            }
+
+            return tours.ToList();
+        }
     }
 }

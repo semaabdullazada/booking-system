@@ -77,5 +77,7 @@ namespace Service.Helpers.Constants
         public const string BookingCancelled = "Booking cancelled successfully.";
         public const string EnterIdToUpdate = "Enter booking ID to update: ";
         public const string Unauthorized = "You are not authorized to cancel this booking.";
+        public const string PriceExc = "Minimum price cannot exceed maximum price";
+        public const string dateExc = "Start Date cannot exceed end date";
     }
 }
