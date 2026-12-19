@@ -1,4 +1,5 @@
-﻿using Domain.Models;
+﻿using Domain.Enums;
+using Domain.Models;
 
 namespace Service.Services.IServices
 {
@@ -13,7 +14,7 @@ namespace Service.Services.IServices
         List<Tour> Search(string keyword);
         int GetAvailableSeats(int TourId);
         List<Tour> FilterByDestination(string destination);
-        List<Tour> GetMostBookedTours();
+        List<Tour> GetMostBookedTours(int topCount);
 
         List<Tour> FilterTours(
             string? destination,
@@ -21,8 +22,9 @@ namespace Service.Services.IServices
             decimal? maxPrice,
             DateTime? startDate,
             DateTime? endDate,
-            bool asc
+            SortDirection sortDirection
 
             );
+ 
     }
 }

@@ -127,6 +127,7 @@ namespace Service.Services
             throw new NotImplementedException();
         }
 
+        
         public List<Booking> GetAll()
         {
             return _bookingRepo.GetAll();
@@ -146,8 +147,8 @@ namespace Service.Services
             {
                 Console.WriteLine(Messages.InvalidInput); 
             }
-            var bookings = _tourRepo.GetById(tourId);
-            if(bookings is null)
+            var tour = _tourRepo.GetById(tourId);
+            if(tour is null)
             {
                 Console.WriteLine(Messages.CantFind);
             }
@@ -166,6 +167,35 @@ namespace Service.Services
                 throw new NotFoundException(Messages.UserNotFound);
             }
             return _bookingRepo.GetAll().Where(b=>b.UserId == userId).ToList();
+        }
+
+        public Booking GetById(int id)
+        {
+            if (id <= 0)
+            {
+                throw new ArgumentException(Messages.InvalidInput);
+            }
+
+            var booking = _bookingRepo.GetById(id); 
+            if(booking == null)
+            {
+                throw new NotFoundException(Messages.BookingNotFound);
+            }
+            return booking;
+        }
+
+        public List<Booking> SearchBookings(string name)
+        {
+            if(string.IsNullOrWhiteSpace(name))
+            {
+                throw new ArgumentException(Messages.InvalidInput);
+            }
+            var bookings = _bookingRepo.SearchBookings(name);
+            if(bookings.Count == 0)
+            {
+                throw new NotFoundException(Messages.BookingNotFound);
+            }
+            return bookings;
         }
 
         public void Update(Booking booking)
@@ -216,5 +246,19 @@ namespace Service.Services
         {
             throw new NotImplementedException();
         }
+
+       
+        public List<Booking> FilterBookings(BookingStatus? status, DateTime? startDate, DateTime? endDate, SortDirection sortDirection)
+        {
+            if (startDate.HasValue && endDate.HasValue &&
+                startDate.Value.Date > endDate.Value.Date)
+            {
+                throw new ValidationException(Messages.InvalidDateRange);
+            }
+
+            return _bookingRepo.FilterBookings(status, startDate, endDate, sortDirection);
+        }
     }
-}
+    }
+
+

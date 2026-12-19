@@ -1,4 +1,5 @@
-﻿using Domain.Models;
+﻿using Domain.Enums;
+using Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -14,6 +15,8 @@ namespace Service.Interfaces.IRepositories
         Booking GetById(int id);
         void Delete(int id);
         List<Booking> GetBookingsByTourId(int tourId);
+        List<Booking> SearchBookings(string name);
+        List<Booking> FilterBookings(BookingStatus? status, DateTime? startDate, DateTime? endDate, SortDirection sortDirection);
 
     }
 }

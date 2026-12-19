@@ -103,42 +103,43 @@ namespace Booking_System.Helpers
             }
         }
 
-        public static int ReadOptionalDecimal(string message, int oldValue)
+        public static string? ReadOptionalString(string message)
+        {
+            Console.WriteLine(message);
+            string? input = Console.ReadLine();
+
+            return string.IsNullOrWhiteSpace(input) ? null : input.Trim();
+        }
+        public static decimal? ReadOptionalDecimal(string message)
         {
             while (true)
             {
-                Console.WriteLine($"{message} ({oldValue}): ");
+                Console.WriteLine(message);
                 string? input = Console.ReadLine();
 
-                if (string.IsNullOrEmpty(input))
-                {
-                    return oldValue;
-                }
+                if (string.IsNullOrWhiteSpace(input))
+                    return null;
 
-                if (int.TryParse(input, out int result))
-                {
+                if (decimal.TryParse(input, out decimal result))
                     return result;
-                }
+
                 Console.WriteLine(Messages.InputValidationDecimal);
             }
         }
 
-        public static int ReadOptionalDate(string message, int oldValue)
+        public static DateTime? ReadOptionalDate(string message)
         {
             while (true)
             {
-                Console.WriteLine($"{message} ({oldValue}): ");
+                Console.WriteLine(message);
                 string? input = Console.ReadLine();
 
-                if (string.IsNullOrEmpty(input))
-                {
-                    return oldValue;
-                }
+                if (string.IsNullOrWhiteSpace(input))
+                    return null;
 
-                if (int.TryParse(input, out int result))
-                {
+                if (DateTime.TryParse(input, out DateTime result))
                     return result;
-                }
+
                 Console.WriteLine(Messages.InputValidationDate);
             }
         }

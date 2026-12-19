@@ -1,4 +1,5 @@
 ﻿using Booking_System.Helpers;
+using Domain.Enums;
 using Domain.Models;
 using Service.Helpers.Constants;
 using Service.Services.IServices;
@@ -143,29 +144,7 @@ namespace Booking_System.Controllers
             }
         }
 
-        public void GetMostBookedTours()
-        {
-            try
-            {
-                var tours = _tourService.GetMostBookedTours();
-                if (!tours.Any())
-                {
-                    Console.WriteLine(Messages.CantFind);
-                    return;
-                }
-                foreach (var tour in tours)
-                {
-                    Console.WriteLine($"ID: {tour.Id} | Name: {tour.Name} | " +
-                                      $"Destination: {tour.Destination} | " +
-                                      $"Price: {tour.Price}");
-                }
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-        }
-
+    
         public void GetById()
         {
             try
@@ -194,12 +173,12 @@ namespace Booking_System.Controllers
                 string destination = InputHelper.ReadString(Messages.EnterDestination);
                 var tours = _tourService.FilterByDestination(destination);
 
-                if( !tours.Any())
+                if (!tours.Any())
                 {
                     Console.WriteLine(Messages.CantFind);
                     return;
                 }
-                foreach(var tour in tours)
+                foreach (var tour in tours)
                 {
                     Console.WriteLine($"ID: {tour.Id} | Name: {tour.Name} | " +
                                       $"Destination: {tour.Destination} | " +
@@ -211,5 +190,72 @@ namespace Booking_System.Controllers
                 Console.WriteLine(ex.Message);
             }
         }
+        public void FilterTours()
+        {
+            try
+            {
+                string? destination = InputHelper.ReadOptionalString(Messages.EnterOptionalDestination);
+                decimal? minPrice = InputHelper.ReadOptionalDecimal(Messages.EnterMinPrice);
+                decimal? maxPrice = InputHelper.ReadOptionalDecimal(Messages.EnterMaxPrice);
+                DateTime? startDate = InputHelper.ReadOptionalDate(Messages.EnterStartDate);
+                DateTime? endDate = InputHelper.ReadOptionalDate(Messages.EnterEndDate);
+                int sort = InputHelper.ReadInt(Messages.ascAndDesc);
+
+                if (sort != 1 && sort != 2)
+                {
+                    Console.WriteLine(Messages.InvalidSort);
+                    return;
+                }
+
+                SortDirection sortDirec = (SortDirection)sort;
+
+                var tours = _tourService.FilterTours(destination, minPrice, maxPrice, startDate, endDate, sortDirec);
+
+                if (!tours.Any())
+                {
+                    Console.WriteLine(Messages.CantFind);
+                    return;
+                }
+
+                foreach (var tour in tours)
+                {
+                    Console.WriteLine($"ID: {tour.Id} | Name: {tour.Name} | " +
+                             $"Destination: {tour.Destination} | " +
+                             $"Price: {tour.Price} | Date: {tour.StartDate:dd.MM.yyyy}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
+
+        public void GetMostBookedTours()
+        {
+            try
+            {
+                int topCount = InputHelper.ReadInt(Messages.EnterTopCount);
+                var tours = _tourService.GetMostBookedTours(topCount);
+
+                if (!tours.Any())
+                {
+                    Console.WriteLine(Messages.CantFind);
+                    return;
+                }
+
+                foreach (var tour in tours)
+                {
+                    int bookedSeats = tour.Capacity -
+                        _tourService.GetAvailableSeats(tour.Id);
+
+                    Console.WriteLine($"ID: {tour.Id} | Name: {tour.Name} | " +
+                                      $"Booked seats: {bookedSeats}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+        }
     }
-}
+    }
