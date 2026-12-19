@@ -4,7 +4,7 @@ using Service.Helpers.Constants;
 using Service.Helpers.Exceptions;
 using Service.Interfaces.IRepositories;
 using Service.Services.IServices;
-
+//yarimciq
 namespace Service.Services
 {
     public class TourService : ITourService
@@ -183,5 +183,32 @@ namespace Service.Services
 
             return tours.ToList();
         }
+
+    
+
+        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, SortDirection sortDirection)
+        {
+            throw new NotImplementedException();
+        }
+
+        List<Tour> ITourService.GetMostBookedTours(int topCount)
+        {
+            if (topCount <= 0)
+            {
+                throw new ValidationException(Messages.bigThanZero);
+            }
+
+            var tours = _tourRepo.GetAll();
+
+            var bookings = _bookingRepo.GetAll()
+                .Where(b => b.Status == BookingStatus.Activate);
+
+            return tours.OrderByDescending(t => bookings
+                .Where(b => b.TourId == t.Id)
+                .Sum(b => b.SeatCount))
+                .Take(topCount)
+                .ToList();
+        }
     }
+    
 }

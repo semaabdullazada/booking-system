@@ -1,4 +1,5 @@
-﻿using Domain.Models;
+﻿using Domain.Enums;
+using Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Repository.Data;
 using Service.Interfaces.IRepositories;
@@ -46,10 +47,46 @@ namespace Repository.Repositories
             return _context.Bookings.Include(b => b.Tour).FirstOrDefault(b => b.Id == id);
         }
 
+        public List<Booking> SearchBookings(string name)
+        {
+            return _context.Bookings.Include(b => b.Tour).Where(b => b.CustomerName.Contains(name)).ToList();
+        }
+
         public void Update(Booking booking)
         {
             _context.Update(booking);
             _context.SaveChanges();
+        }
+
+        public List<Booking> FilterBookings(BookingStatus? status, DateTime? startDate, DateTime? endDate, SortDirection sortDirection)
+        {
+            IQueryable<Booking> bookings = _context.Bookings;
+
+            if (status.HasValue)
+            {
+                bookings = bookings.Where(b => b.Status == status.Value);
+            }
+
+            if (startDate.HasValue)
+            {
+                bookings = bookings.Where(b => b.CreatedAt.Date >= startDate.Value.Date);
+            }
+
+            if (endDate.HasValue)
+            {
+                bookings = bookings.Where(b => b.CreatedAt.Date <= endDate.Value.Date);
+            }
+
+            if (sortDirection == SortDirection.ASC)
+            {
+                bookings = bookings.OrderBy(b => b.SeatCount);
+            }
+            else
+            {
+                bookings = bookings.OrderByDescending(b => b.SeatCount);
+            }
+
+            return bookings.ToList();
         }
     }
 }

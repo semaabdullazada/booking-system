@@ -55,6 +55,7 @@ namespace Service.Helpers.Constants
         public const string InputValidationDecimal = "Invalid input. Please enter an decimal.";
         public const string InputValidationDate = "Invalid input. Please enter a valid date in the format MM/dd/yyyy.";
         public const string InvalidInput = "Invalid input. Please enter a correct format";
+        public const string InvalidSort = "Please enter valid number like 0 and 1";
 
         //public const string EnterIdToCancel = "Enter booking ID to cancel: ";
         //public const string EnterIdToUpdate = "Enter booking ID to update: ";
@@ -79,5 +80,21 @@ namespace Service.Helpers.Constants
         public const string Unauthorized = "You are not authorized to cancel this booking.";
         public const string PriceExc = "Minimum price cannot exceed maximum price";
         public const string dateExc = "Start Date cannot exceed end date";
+
+        public const string ascAndDesc = "1. ASC | 2. DESC";
+        public const string EnterOptionalDestination = "Enter destination (optional):";
+        public const string EnterMinPrice = "Enter minimum price (optional):";
+        public const string EnterMaxPrice = "Enter maximum price (optional):";
+        public const string EnterStartDate = "Enter start date (optional):";
+        public const string EnterEndDate = "Enter end date (optional):";
+        public const string InvalidPriceRange = "Minimum price cannot exceed maximum price.";
+        public const string InvalidDateRange = "Start date cannot exceed end date.";
+
+        public const string bigThanZero = "The number must be bigger than zero";
+        public const string EnterTopCount = "Enter top count: ";
+        public const string EnterTourId = "Enter tour ID: ";
+        public const string EnterCustomerName = "Enter customer name:";
+        public const string EnterBookingStatus = "Enter booking status (1 for Activate, 2 for Cancelled, leave empty for all):";
+
     }
 }

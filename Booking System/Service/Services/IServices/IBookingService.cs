@@ -1,4 +1,5 @@
-﻿using Domain.Models;
+﻿using Domain.Enums;
+using Domain.Models;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -15,6 +16,11 @@ namespace Service.Services.IServices
         List<Booking> GetBookingsByUserId(int userId);
         List<Booking> GetBookingsByDate(DateTime date);
         List<Booking> GetAll();
+        Booking GetById(int id);
+
+        List<Booking> SearchBookings(string name);
+        List<Booking> FilterBookings(BookingStatus? status, DateTime? startDate, DateTime? endDate, SortDirection sortDirection);
+
 
     }
 }
