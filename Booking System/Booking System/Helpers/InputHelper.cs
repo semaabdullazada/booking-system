@@ -1,6 +1,7 @@
 ﻿using Service.Helpers.Constants;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Text;
 
 namespace Booking_System.Helpers
@@ -141,6 +142,25 @@ namespace Booking_System.Helpers
                     return result;
 
                 Console.WriteLine(Messages.InputValidationDate);
+            }
+        }
+
+        public static string ReadValidated(string message, Action<string> validate)
+        {
+            while (true)
+            {
+                Console.WriteLine(message);
+                string input = Console.ReadLine() ?? string.Empty;
+
+                try
+                {
+                    validate(input);
+                    return input;
+                }
+                catch (ValidationException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
             }
         }
     }

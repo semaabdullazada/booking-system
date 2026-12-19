@@ -2,9 +2,7 @@
 using Service.Helpers.Constants;
 using Service.Interfaces.IRepositories;
 using Service.Services.IServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.ComponentModel.DataAnnotations;
 using System.Text.RegularExpressions;
 
 namespace Service.Services
@@ -19,57 +17,14 @@ namespace Service.Services
 
         public void Register(User user, string confirmPassword)
         {
-            if (string.IsNullOrWhiteSpace(user.FullName))
-            {
-                throw new ArgumentNullException(Messages.UserNameIsNull);
-            }
+            ValidateFullName(user.FullName);
+            ValidateEmail(user.Email);
+            ValidatePassword(user.Password);
+            ValidateConfirmPassword(user.Password, confirmPassword);
+
             user.FullName = user.FullName.Trim();
-            if(user.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length < 2)
-            {
-                throw new ArgumentException(Messages.InValidFormat);
-            }
-            if (!Regex.IsMatch(user.FullName, @"^[\p{L} '-]+$"))
-            {
-                throw new ArgumentException(Messages.IncorrectVersion);
-            }
-
-
             user.Email = user.Email.Trim().ToLowerInvariant();
-            if (string.IsNullOrWhiteSpace(user.Email))
-            {
-                throw new ArgumentException(Messages.EmailRequired);
-            }
 
-            if (!Regex.IsMatch(user.Email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
-            {
-                throw new Exception(Messages.IncorrectVersion);
-            }
-            if (user.Email == null)
-            {
-                throw new ArgumentException(Messages.EmailRequired);
-            }
-            if (_userRepo.GetByEmail(user.Email) != null)
-            {
-                throw new Exception(Messages.EmailAlreadyExists);
-            }
-
-
-            if (string.IsNullOrWhiteSpace(user.Password))
-            {
-                throw new Exception(Messages.PasswordRequired);
-            }
-            if(!Regex.IsMatch(user.Password, @"^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*[0-9])(?=.*[\p{P}\p{S}]).{8,}$"))
-            {
-                throw new Exception(Messages.InvalidPassword);
-            }
-            if (string.IsNullOrWhiteSpace(confirmPassword))
-            {
-                throw new Exception(Messages.ConfirmPasswordRequired);
-            }
-            if (user.Password != confirmPassword)
-            {
-                throw new Exception(Messages.PasswordMismatch);
-            }
             _userRepo.Create(user);
         }
 
@@ -91,5 +46,51 @@ namespace Service.Services
 
             return user;
         }
+
+        public void ValidateFullName(string fullName)
+        {
+            if(string.IsNullOrWhiteSpace(fullName))
+            {
+                throw new ArgumentException(Messages.UserNameIsNull);
+            }
+            if (!Regex.IsMatch(fullName.Trim(),@"^[\p{L}]+(?:[-'’][\p{L}]+)*(?: +[\p{L}]+(?:[-'’][\p{L}]+)*)+$"))
+            {
+                throw new ValidationException(Messages.InValidFormat);
+            }
+        } 
+
+        public void ValidateEmail(string email)
+        {
+            if (string.IsNullOrWhiteSpace(email))
+                throw new ValidationException(Messages.EmailRequired);
+
+            email = email.Trim().ToLowerInvariant();
+
+            if (!Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+                throw new ValidationException(Messages.IncorrectVersion);
+
+            if (_userRepo.GetByEmail(email) != null)
+            {
+                throw new ValidationException(Messages.EmailAlreadyExists);
+            }
+        }
+
+        public void ValidatePassword(string password)
+        {
+            if (string.IsNullOrWhiteSpace(password))
+                throw new ValidationException(Messages.PasswordRequired);
+
+            if (!Regex.IsMatch(password, @"^(?=.*\p{Lu})(?=.*\p{Ll})(?=.*[0-9])(?=.*[\p{P}\p{S}]).{8,}$"))
+                throw new ValidationException(Messages.InvalidPassword);
+        }
+
+        public void ValidateConfirmPassword(string password, string confirmPassword)
+        {
+            if (string.IsNullOrWhiteSpace(confirmPassword))
+                throw new ValidationException(Messages.ConfirmPasswordRequired);
+
+            if (password != confirmPassword)
+                throw new ValidationException(Messages.PasswordMismatch);
+        }
     }
-}
+} 

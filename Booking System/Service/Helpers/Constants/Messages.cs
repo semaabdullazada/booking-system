@@ -56,9 +56,7 @@ namespace Service.Helpers.Constants
         public const string InputValidationDate = "Invalid input. Please enter a valid date in the format MM/dd/yyyy.";
         public const string InvalidInput = "Invalid input. Please enter a correct format";
         public const string InvalidSort = "Please enter valid number like 0 and 1";
-
-        //public const string EnterIdToCancel = "Enter booking ID to cancel: ";
-        //public const string EnterIdToUpdate = "Enter booking ID to update: ";
+         
         public const string EnterId = "Enter tour id: "; 
         public const string EnterName = "Enter tour name: ";
         public const string EnterDestination = "Enter destination: ";
@@ -69,7 +67,8 @@ namespace Service.Helpers.Constants
         public const string Updated = "Tour updated successfully.";
         public const string Delete = "Tour deleted successfully.";
         public const string CantFind = "There is no tour.";
-        public const string PassivVoice = "It's past time";
+        public const string PassivVoice = "It's past time"; 
+
 
         public const string EnterMail = "Enter your mail: ";
         public const string EnterPassword = "Enter your password: ";
@@ -95,6 +94,8 @@ namespace Service.Helpers.Constants
         public const string EnterTourId = "Enter tour ID: ";
         public const string EnterCustomerName = "Enter customer name:";
         public const string EnterBookingStatus = "Enter booking status (1 for Activate, 2 for Cancelled, leave empty for all):";
+        public const string EnterFullName = "Enter your full name: ";
+        public const string EnterConfirmPassword = "Enter confirm password: ";
 
     }
 }

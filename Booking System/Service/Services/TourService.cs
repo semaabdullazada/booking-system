@@ -141,9 +141,9 @@ namespace Service.Services
             throw new NotImplementedException();
         }
 
-        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, bool asc)
+        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, SortDirection sortDirection)
         {
-            if(minPrice.HasValue && maxPrice.HasValue && startDate.Value > endDate.Value)
+            if(minPrice.HasValue && maxPrice.HasValue && minPrice.Value > maxPrice.Value)
             {
                 throw new ValidationException(Messages.PriceExc);
             }
@@ -167,13 +167,13 @@ namespace Service.Services
             }
             if (startDate.HasValue)
             {
-                tours = tours.Where(t=>t.StartDate>=startDate.Value);
+                tours = tours.Where(t=>t.StartDate.Date>=startDate.Value.Date);
             }
             if (endDate.HasValue)
             {
-                tours = tours.Where(t => t.StartDate <= endDate.Value);
+                tours = tours.Where(t => t.StartDate.Date <= endDate.Value.Date);
             }
-            if (asc)
+            if (sortDirection == SortDirection.ASC)
             {
                 tours=tours.OrderBy(t => t.Price);
             }
@@ -185,11 +185,7 @@ namespace Service.Services
         }
 
     
-
-        public List<Tour> FilterTours(string? destination, decimal? minPrice, decimal? maxPrice, DateTime? startDate, DateTime? endDate, SortDirection sortDirection)
-        {
-            throw new NotImplementedException();
-        }
+         
 
         List<Tour> ITourService.GetMostBookedTours(int topCount)
         {

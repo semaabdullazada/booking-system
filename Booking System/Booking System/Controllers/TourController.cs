@@ -73,10 +73,10 @@ namespace Booking_System.Controllers
                 {
                     Id = id,
                     Name = InputHelper.ReadString(Messages.EnterName, existingTour.Name),
-                    Destination = InputHelper.ReadString(Messages.EnterDestination),
-                    StartDate = InputHelper.ReadDate(Messages.EnterDate),
-                    Price = InputHelper.ReadDecimal(Messages.EnterPrice),
-                    Capacity = InputHelper.ReadInt(Messages.EnterCapacity),
+                    Destination = InputHelper.ReadString(Messages.EnterDestination, existingTour.Destination),
+                    StartDate = InputHelper.ReadDate(Messages.EnterDate, existingTour.StartDate),
+                    Price = InputHelper.ReadDecimal(Messages.EnterPrice, existingTour.Price),
+                    Capacity = InputHelper.ReadInt(Messages.EnterCapacity, existingTour.Capacity),
                 };
 
                 _tourService.Update(tour);

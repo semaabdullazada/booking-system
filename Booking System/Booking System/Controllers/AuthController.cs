@@ -1,9 +1,8 @@
-﻿using Domain.Models;
+﻿using Booking_System.Helpers;
+using Domain.Models;
 using Service.Helpers.Constants;
 using Service.Services.IServices;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using System.ComponentModel.DataAnnotations;
 
 namespace Booking_System.Controllers
 {
@@ -18,23 +17,27 @@ namespace Booking_System.Controllers
         {
             try
             {
-                Console.WriteLine("Enter full name pls");
-                string fullName = Console.ReadLine() ?? string.Empty; ;
+                string fullName = InputHelper.ReadValidated(
+                    Messages.EnterFullName, _authService.ValidateFullName);
 
-                Console.WriteLine("Enter email");
-                string email = Console.ReadLine() ?? string.Empty; ;
+                string email = InputHelper.ReadValidated(
+                    Messages.EnterMail, _authService.ValidateEmail);
 
-                Console.WriteLine("Enter password pls");
-                string password = Console.ReadLine() ?? string.Empty; ;
+                string password = InputHelper.ReadValidated(
+                    Messages.EnterPassword, _authService.ValidatePassword);
 
-                Console.WriteLine("confirm password");
-                string confirmPasword = Console.ReadLine() ?? string.Empty; ;
+                string confirmPassword = InputHelper.ReadValidated(
+                    Messages.EnterConfirmPassword,
+                    input => _authService.ValidateConfirmPassword(password, input));
 
-                User user = new User();
-                user.FullName = fullName;
-                user.Email = email;
-                user.Password = password;
-                _authService.Register(user, confirmPasword);
+                User user = new User
+                {
+                    FullName = fullName,
+                    Email = email,
+                    Password = password
+                };
+
+                _authService.Register(user, confirmPassword);
                 Console.WriteLine(Messages.RegisterSuccess);
             }
             catch (Exception ex)
@@ -45,23 +48,39 @@ namespace Booking_System.Controllers
 
         public User? Login()
         {
-            try
+            while (true)
             {
-                Console.WriteLine(Messages.EnterMail);
-                string email= Console.ReadLine() ?? string.Empty; ;
+                try
+                {
+                    Console.WriteLine(Messages.EnterMail + " (q to back)");
+                    string email = Console.ReadLine() ?? string.Empty;
 
-                Console.WriteLine(Messages.EnterMail);
-                string pasword = Console.ReadLine() ?? string.Empty; ;
-                 
-                _authService.Login(email, pasword);
-                Console.WriteLine(Messages.LoginSuccess);
-                return _authService.Login(email, pasword);
+                    if (email == "q")
+                        return null;
 
-            }
-            catch(Exception ex) 
-            {
-                Console.WriteLine(ex.Message);
-                return null;
+                    if (string.IsNullOrWhiteSpace(email))
+                    {
+                        Console.WriteLine(Messages.InvalidLogin);
+                        continue;
+                    }
+
+                    Console.WriteLine(Messages.EnterPassword);
+                    string password = Console.ReadLine() ?? string.Empty;
+
+                    var user = _authService.Login(email, password);
+
+                    Console.WriteLine(Messages.LoginSuccess);
+                    return user;
+                }
+                catch (ValidationException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine(ex.Message);
+                    return null;
+                }
             }
         }
     }
